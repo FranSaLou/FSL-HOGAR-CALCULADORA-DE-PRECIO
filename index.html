@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FSL Precios" />
+  <title>FSL Precios · v1.1 by Fran SaLou</title>
+  <link id="appIcon" rel="icon" type="image/svg+xml" href="" />
+  <link id="appleIcon" rel="apple-touch-icon" href="" />
+  <link id="appManifest" rel="manifest" href="" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --surface-3: #0f172a;
+      --border: #283548;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-text: #0b1120;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --info: #38bdf8;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+    }
+
+    [data-theme="emerald"] {
+      --bg: #061410;
+      --surface: #0c221b;
+      --surface-2: #133329;
+      --surface-3: #081a14;
+      --border: #1e4b3d;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --accent-text: #051610;
+    }
+
+    [data-theme="royal"] {
+      --bg: #090d1f;
+      --surface: #111836;
+      --surface-2: #1a244d;
+      --surface-3: #0c1229;
+      --border: #2a3975;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-text: #061326;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --accent-text: #ffffff;
+      --shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    /* HEADER */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    [data-theme="light"] .topbar {
+      background: rgba(255, 255, 255, 0.92);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .version-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* TABS */
+    .nav-tabs {
+      max-width: 1120px;
+      margin: 12px auto 0;
+      padding: 0 14px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 105px;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px var(--accent-soft);
+    }
+
+    /* CONTAINER & CARDS */
+    .container {
+      max-width: 1120px;
+      margin: 14px auto;
+      padding: 0 14px;
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* INPUTS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 720px) {
+      .grid-3, .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 460px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+    .input-highlight {
+      border-color: var(--accent) !important;
+      background: var(--accent-soft) !important;
+      font-size: 1.08rem !important;
+      font-weight: 800 !important;
+    }
+
+    /* CHIPS / PILLS */
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active, .pill:hover {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    /* KPI SUMMARY */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 760px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .kpi-box.primary {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--surface-2), var(--accent-soft));
+    }
+    .kpi-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .kpi-value {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-top: 2px;
+      letter-spacing: -0.02em;
+    }
+    .kpi-sub {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .btn-success {
+      background: var(--success);
+      color: #052e16;
+      border-color: var(--success);
+    }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.74rem;
+    }
+
+    /* SWITCH CLIENT MODE */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .mode-opt {
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 7px;
+      cursor: pointer;
+      color: var(--text-muted);
+      border: none;
+      background: transparent;
+    }
+    .mode-opt.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* TABLE */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th {
+      background: var(--surface-3);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 9px 10px;
+      text-align: left;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr.row-highlight {
+      background: var(--accent-soft);
+    }
+    tr.row-unchecked {
+      opacity: 0.52;
+    }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge-pos {
+      background: var(--success-soft);
+      color: var(--success);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.74rem;
+    }
+    .badge-neg {
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.74rem;
+    }
+    .internal-col {
+      display: table-cell;
+    }
+    body.client-view .internal-col {
+      display: none !important;
+    }
+
+    /* COMPARADOR RAPIDO CARDS */
+    .quick-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 9px;
+      margin-top: 10px;
+    }
+    .qc-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+      position: relative;
+    }
+    .qc-card.featured {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .qc-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .qc-main {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 3px 0;
+    }
+    .qc-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      z-index: 90;
+      transition: transform 0.25s ease;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* PRINT */
+    @media print {
+      .topbar, .nav-tabs, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #000;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <!-- LOGO SVG OFICIAL FSL ELECTRO HOGAR -->
+        <svg id="brandLogoSvg" class="brand-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="fslBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="#090d16"/>
+            </linearGradient>
+            <linearGradient id="fslGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde047"/>
+              <stop offset="50%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="116" height="116" rx="26" fill="url(#fslBg)" stroke="url(#fslGold)" stroke-width="4"/>
+          <!-- Techo Hogar estilizado -->
+          <path d="M24 44 L60 18 L96 44" fill="none" stroke="url(#fslGold)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Rayo Electro -->
+          <polygon points="88,22 77,42 86,42 80,58 97,36 87,36" fill="#38bdf8"/>
+          <!-- Monograma FSL -->
+          <text x="60" y="83" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="34" letter-spacing="1" fill="#ffffff">FSL</text>
+          <!-- Subtexto -->
+          <text x="60" y="101" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="9.5" letter-spacing="2.2" fill="#f59e0b">ELECTRO HOGAR</text>
+        </svg>
+        <div>
+          <div class="brand-title">
+            FSL Precios
+            <span class="version-badge">v1.1</span>
+          </div>
+          <div class="brand-sub">FSL Electro Hogar · by Fran SaLou · 100% Offline</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="mode-switch" title="Alternar visibilidad de márgenes internos">
+          <button id="btnViewInternal" class="mode-opt active" onclick="setClientMode(false)">Vista Interna</button>
+          <button id="btnViewClient" class="mode-opt" onclick="setClientMode(true)">Vista Cliente</button>
+        </div>
+        <select id="themeSelect" aria-label="Tema" onchange="setTheme(this.value)" style="width:auto; padding:6px 9px; font-size:0.76rem;">
+          <option value="dark">Obsidiana Ámbar</option>
+          <option value="emerald">Esmeralda</option>
+          <option value="royal">Azul Eléctrico</option>
+          <option value="light">Claro Día</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="nav-tabs">
+    <button class="tab-btn active" data-tab="calc" onclick="switchTab('calc')">Calculadora</button>
+    <button class="tab-btn" data-tab="config" onclick="switchTab('config')">Estructura de Costos</button>
+    <button class="tab-btn" data-tab="catalog" onclick="switchTab('catalog')">Catálogo (<span id="catCount">0</span>)</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- TAB 1: CALCULADORA -->
+    <section id="tab-calc" class="tab-panel active">
+
+      <!-- DATOS DEL PRODUCTO -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">1. Producto y Costo Base</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+            <button class="btn btn-sm" onclick="resetSample()">Ejemplo Gamma</button>
+            <button class="btn btn-sm" onclick="clearProduct()">Limpiar</button>
+            <button class="btn btn-accent btn-sm" onclick="saveToCatalog()">Guardar en Catálogo</button>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="field">
+            <label>Producto</label>
+            <input type="text" id="prodName" value="Desmalezadora" oninput="recalc()" />
+          </div>
+          <div class="field">
+            <label>Modelo / Marca</label>
+            <input type="text" id="prodModel" value="52 cc Gamma" oninput="recalc()" />
+          </div>
+          <div class="field">
+            <label>Costo Proveedor ($)</label>
+            <input type="number" id="baseCost" class="input-highlight" value="126000" step="100" oninput="recalc()" />
+          </div>
+          <div class="field">
+            <label>Ganancia Neta Deseada (%)</label>
+            <input type="number" id="netMarginPct" value="0" step="0.5" oninput="recalc()" />
+            <div class="pill-row">
+              <button class="pill" onclick="setMargin(0)">0%</button>
+              <button class="pill" onclick="setMargin(10)">10%</button>
+              <button class="pill" onclick="setMargin(15)">15%</button>
+              <button class="pill" onclick="setMargin(20)">20%</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="field">
+            <label>Descripción / Características (una por línea)</label>
+            <textarea id="prodDesc" rows="3" oninput="recalc()">Motor 2 tiempos - 52 cc
+Naftera / aceite 2T
+Incluye tanza y cuchilla
+Uso doméstico</textarea>
+          </div>
+          <div class="field">
+            <label>Redondeo Comercial Automático</label>
+            <select id="roundMode" onchange="recalc()">
+              <option value="none">Sin redondeo (Exacto planilla)</option>
+              <option value="100" selected>Múltiplo de $100 (más cercano)</option>
+              <option value="500">Múltiplo de $500 (más cercano)</option>
+              <option value="1000">Múltiplo de $1.000 (más cercano)</option>
+              <option value="100_up">Redondear hacia arriba a $100</option>
+              <option value="500_up">Redondear hacia arriba a $500</option>
+              <option value="1000_up">Redondear hacia arriba a $1.000</option>
+            </select>
+            <div style="font-size:0.73rem; color:var(--text-muted); margin-top:4px;">
+              Evita centavos y deja precios limpios para presupuestos y placas.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESUMEN KPI -->
+      <div class="kpi-grid">
+        <div class="kpi-box primary">
+          <div class="kpi-label">Precio de Lista FSL</div>
+          <div class="kpi-value" id="kpiListPrice">$ 0</div>
+          <div class="kpi-sub" id="kpiMarkupSub">Recargo estructura: 35,84%</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Efectivo 1 Pago (-5%)</div>
+          <div class="kpi-value" id="kpiCashPrice" style="color:var(--success);">$ 0</div>
+          <div class="kpi-sub" id="kpiCashReal">Real: $ 0</div>
+        </div>
+        <div class="kpi-box internal-col">
+          <div class="kpi-label">Gastos + Comisiones ($)</div>
+          <div class="kpi-value" id="kpiTotalCosts">$ 0</div>
+          <div class="kpi-sub" id="kpiGastosFsl">Gastos FSL: $ 0</div>
+        </div>
+        <div class="kpi-box internal-col">
+          <div class="kpi-label">CFT Calculado</div>
+          <div class="kpi-value" id="kpiCft">30,84%</div>
+          <div class="kpi-sub" id="kpiMarginInfo">Margen base: 0%</div>
+        </div>
+      </div>
+
+      <!-- COMPARADOR RAPIDO -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">2. Comparador Rápido (Planes Seleccionados)</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+            <button class="btn btn-success btn-sm" onclick="openWhatsAppModal()">Presupuesto WhatsApp</button>
+            <button class="btn btn-accent btn-sm" onclick="openPosterModal()">Placa Estado WA (PNG)</button>
+            <button class="btn btn-sm" onclick="window.print()">Imprimir / PDF</button>
+          </div>
+        </div>
+        <div id="quickCompareGrid" class="quick-compare-grid"></div>
+      </div>
+
+      <!-- TABLA DE MEDIOS DE PAGO Y CUOTAS -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">3. Financiación y Márgenes por Plan</div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;" class="no-print">
+            <button id="btnToggleOdd" class="btn btn-sm" onclick="toggleOddInstallments()">Ver todas las cuotas (2 a 12)</button>
+            <button class="btn btn-sm" onclick="selectDefaultPlans()">Tildar habituales</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="no-print" style="width:36px;">Ver</th>
+                <th>Medio / Cuotas</th>
+                <th class="num">% Rec/Desc</th>
+                <th class="num">Valor Cuota</th>
+                <th class="num">Precio Final</th>
+                <th class="num internal-col">Ganancia Bruta</th>
+                <th class="num internal-col">Gastos FSL</th>
+                <th class="num internal-col">Ganancia Real</th>
+                <th class="num internal-col">Rentab. s/Costo</th>
+              </tr>
+            </thead>
+            <tbody id="plansTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TAB 2: ESTRUCTURA DE COSTOS -->
+    <section id="tab-config" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Estructura de Costos y Comisiones (%)</div>
+          <button class="btn btn-sm" onclick="resetConfigDefaults()">Restaurar valores Excel</button>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;">
+          Estos porcentajes replican exactamente la tabla de costos de tu planilla y se guardan automáticamente en este dispositivo.
+        </p>
+
+        <div class="grid-4" id="costInputsGrid"></div>
+
+        <div style="margin-top:14px; padding:12px; background:var(--surface-2); border-radius:11px; border:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <div><strong>Suma Estructura:</strong> <span id="cfgTotalStruct" style="color:var(--accent);">35,84%</span></div>
+          <div><strong>Gastos FSL (Emp+Com+Log+Ins):</strong> <span id="cfgGastosFsl">17,00%</span></div>
+          <div><strong>Interés P/VB:</strong> <span id="cfgInteresVb">11,99%</span></div>
+          <div><strong>CFT (Gastos+Int+Inf):</strong> <span id="cfgCft">30,84%</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Recargos y Descuentos por Medio de Pago (%)</div>
+        </div>
+        <div class="grid-4" id="planRatesGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Logo Oficial FSL Electro Hogar (Descargar PNG)</div>
+          <button class="btn btn-accent btn-sm" onclick="downloadLogoPng()">Descargar Logo PNG (512x512)</button>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-muted);">
+          Podés descargar el logo en alta resolución para usarlo como foto de perfil en WhatsApp Business, Instagram o catálogo.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 3: CATALOGO -->
+    <section id="tab-catalog" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Catálogo Guardado Offline</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="bulkAdjustPrices()">Ajuste masivo %</button>
+            <button class="btn btn-sm" onclick="exportCatalogJson()">Exportar JSON</button>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              Importar JSON
+              <input type="file" accept=".json" onchange="importCatalogJson(event)" style="display:none;" />
+            </label>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <input type="text" id="catalogSearch" placeholder="Buscar producto o modelo guardado..." oninput="renderCatalog()" />
+        </div>
+
+        <div id="catalogList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL WHATSAPP -->
+  <div id="waModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="card-header">
+        <div class="card-title">Mensaje Listo para WhatsApp</div>
+        <button class="btn btn-sm" onclick="closeModal('waModal')">Cerrar</button>
+      </div>
+      <textarea id="waPreview" rows="12" style="font-family:monospace; font-size:0.8rem;"></textarea>
+      <div style="display:flex; gap:8px; margin-top:12px; justify-content:flex-end;">
+        <button class="btn" onclick="copyWaText()">Copiar texto</button>
+        <button class="btn btn-success" onclick="sendWaDirect()">Abrir WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PLACA PNG -->
+  <div id="posterModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="card-header">
+        <div class="card-title">Placa Oferta · Estados WA / Instagram</div>
+        <button class="btn btn-sm" onclick="closeModal('posterModal')">Cerrar</button>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="field">
+          <label>Etiqueta Superior</label>
+          <input type="text" id="posterBadge" value="OFERTA DESTACADA · FSL" oninput="drawPoster()" />
+        </div>
+        <div class="field">
+          <label>Formato</label>
+          <select id="posterFormat" onchange="drawPoster()">
+            <option value="story">Estado WhatsApp / Story (9:16)</option>
+            <option value="feed">Publicación Cuadrada / Feed (4:5)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="text-align:center; background:#050811; padding:10px; border-radius:12px; border:1px solid var(--border);">
+        <canvas id="posterCanvas" style="max-width:100%; max-height:430px; border-radius:10px;"></canvas>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:12px; justify-content:flex-end;">
+        <button class="btn btn-accent" onclick="downloadPosterPng()">Descargar Imagen PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================
+    // 1. CONFIGURACION OFFLINE (ICONO + MANIFEST + SERVICE WORKER)
+    // =========================================================
+    (function setupOfflinePWA() {
+      const svgEl = document.getElementById('brandLogoSvg');
+      const svgStr = new XMLSerializer().serializeToString(svgEl);
+      const svgUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+      document.getElementById('appIcon').href = svgUrl;
+      document.getElementById('appleIcon').href = svgUrl;
+
+      const manifest = {
+        name: "FSL Precios · FSL Electro Hogar",
+        short_name: "FSL Precios",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#0b1120",
+        theme_color: "#0f172a",
+        icons: [{ src: svgUrl, sizes: "512x512", type: "image/svg+xml" }]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      document.getElementById('appManifest').href = URL.createObjectURL(manifestBlob);
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        const swCode = `
+          const CACHE = 'fsl-precios-v1.1';
+          self.addEventListener('install', e => {
+            e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
+            self.skipWaiting();
+          });
+          self.addEventListener('fetch', e => {
+            e.respondWith(
+              caches.match(e.request).then(r => r || fetch(e.request).then(res => {
+                const copy = res.clone();
+                caches.open(CACHE).then(c => c.put(e.request, copy));
+                return res;
+              }).catch(() => caches.match('./')))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    })();
+
+    // =========================================================
+    // 2. ESTADO Y DEFAULTS EXACTOS DE PLANILLA EXCEL
+    // =========================================================
+    const DEFAULT_COSTS = [
+      { id: 'empleado', label: 'Empleado', pct: 5, inGastosFsl: true },
+      { id: 'comision', label: 'Comisión', pct: 3.5, inGastosFsl: true },
+      { id: 'logistica', label: 'Logística', pct: 7.5, inGastosFsl: true },
+      { id: 'int_prov', label: 'Interés Proveedor', pct: 5, inInteresVb: true },
+      { id: 'int_vb', label: 'Interés VB', pct: 6.99, inInteresVb: true },
+      { id: 'insumos', label: 'Insumos y Varios', pct: 1, inGastosFsl: true },
+      { id: 'inflacion', label: 'Inflación Mensual', pct: 1.85, inInflacion: true },
+      { id: 'cf', label: 'C.F', pct: 5 }
+    ];
+
+    const DEFAULT_PLANS = [
+      { id: 'cash', label: 'Efectivo 1 Pago', installments: 1, rate: -5, odd: false, checked: true, isCash: true },
+      { id: 'transfer', label: 'Transferencia', installments: 1, rate: 0, odd: false, checked: true, isTransfer: true },
+      { id: 'c2', label: '2 Cuotas', installments: 2, rate: 15, odd: false, checked: false },
+      { id: 'c3', label: '3 Cuotas', installments: 3, rate: 25, odd: false, checked: true },
+      { id: 'c4', label: '4 Cuotas', installments: 4, rate: 35, odd: true, checked: false },
+      { id: 'c5', label: '5 Cuotas', installments: 5, rate: 45, odd: true, checked: false },
+      { id: 'c6', label: '6 Cuotas', installments: 6, rate: 55, odd: false, checked: true },
+      { id: 'c7', label: '7 Cuotas', installments: 7, rate: 75, odd: true, checked: false },
+      { id: 'c8', label: '8 Cuotas', installments: 8, rate: 85, odd: true, checked: false },
+      { id: 'c9', label: '9 Cuotas', installments: 9, rate: 95, odd: false, checked: false },
+      { id: 'c10', label: '10 Cuotas', installments: 10, rate: 120, odd: true, checked: false },
+      { id: 'c11', label: '11 Cuotas', installments: 11, rate: 130, odd: true, checked: false },
+      { id: 'c12', label: '12 Cuotas', installments: 12, rate: 150, odd: false, checked: true }
+    ];
+
+    let state = {
+      costs: JSON.parse(localStorage.getItem('fsl_costs_v11')) || structuredClone(DEFAULT_COSTS),
+      plans: JSON.parse(localStorage.getItem('fsl_plans_v11')) || structuredClone(DEFAULT_PLANS),
+      catalog: JSON.parse(localStorage.getItem('fsl_catalog_v11')) || [],
+      showOdd: false,
+      clientView: false,
+      theme: localStorage.getItem('fsl_theme_v11') || 'dark'
+    };
+
+    let lastCalc = null;
+
+    // =========================================================
+    // 3. UTILIDADES DE FORMATO Y REDONDEO
+    // =========================================================
+    function fmtMoney(val) {
+      return '$ ' + Number(val || 0).toLocaleString('es-AR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function fmtMoneyClean(val) {
+      const hasDecimals = Math.abs(val - Math.round(val)) > 0.009;
+      return '$ ' + Number(val || 0).toLocaleString('es-AR', {
+        minimumFractionDigits: hasDecimals ? 2 : 0,
+        maximumFractionDigits: hasDecimals ? 2 : 0
+      });
+    }
+
+    function applyRound(value, mode) {
+      if (mode === 'none') return value;
+      if (mode === '100') return Math.round(value / 100) * 100;
+      if (mode === '500') return Math.round(value / 500) * 500;
+      if (mode === '1000') return Math.round(value / 1000) * 1000;
+      if (mode === '100_up') return Math.ceil(value / 100) * 100;
+      if (mode === '500_up') return Math.ceil(value / 500) * 500;
+      if (mode === '1000_up') return Math.ceil(value / 1000) * 1000;
+      return value;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    // =========================================================
+    // 4. MOTOR DE CALCULO (REPLICA EXACTA DEL EXCEL + MARGEN NETO)
+    // =========================================================
+    function recalc() {
+      const baseCost = parseFloat(document.getElementById('baseCost').value) || 0;
+      const netMarginPct = parseFloat(document.getElementById('netMarginPct').value) || 0;
+      const roundMode = document.getElementById('roundMode').value;
+
+      let totalStructPct = 0;
+      let gastosFslPct = 0;
+      let interesVbPct = 0;
+      let inflacionPct = 0;
+
+      state.costs.forEach(c => {
+        totalStructPct += c.pct;
+        if (c.inGastosFsl) gastosFslPct += c.pct;
+        if (c.inInteresVb) interesVbPct += c.pct;
+        if (c.inInflacion) inflacionPct += c.pct;
+      });
+
+      const gastosFslMonto = baseCost * (gastosFslPct / 100);
+      const totalStructMonto = baseCost * (totalStructPct / 100);
+      const desiredProfitMonto = baseCost * (netMarginPct / 100);
+      const cftPct = gastosFslPct + interesVbPct + inflacionPct;
+
+      // Precio de lista base + ganancia neta deseada
+      const rawListPrice = baseCost + totalStructMonto + desiredProfitMonto;
+      const listPrice = applyRound(rawListPrice, roundMode);
+
+      const computedPlans = state.plans.map(p => {
+        const rawFinal = listPrice * (1 + p.rate / 100);
+        const finalPrice = applyRound(rawFinal, roundMode);
+        const rawInstallment = finalPrice / p.installments;
+        const installmentVal = roundMode === 'none' ? rawInstallment : applyRound(rawInstallment, roundMode);
+        const effectiveFinal = p.installments > 1 && roundMode !== 'none'
+          ? installmentVal * p.installments
+          : finalPrice;
+
+        const grossProfit = effectiveFinal - baseCost;
+        const realProfit = grossProfit - gastosFslMonto;
+        const realProfitPct = baseCost > 0 ? (realProfit / baseCost) * 100 : 0;
+
+        return {
+          ...p,
+          finalPrice: effectiveFinal,
+          installmentVal,
+          grossProfit,
+          gastosFslMonto,
+          realProfit,
+          realProfitPct
+        };
+      });
+
+      lastCalc = {
+        prodName: document.getElementById('prodName').value.trim() || 'Producto',
+        prodModel: document.getElementById('prodModel').value.trim(),
+        prodDesc: document.getElementById('prodDesc').value.trim(),
+        baseCost,
+        netMarginPct,
+        roundMode,
+        totalStructPct,
+        gastosFslPct,
+        interesVbPct,
+        cftPct,
+        gastosFslMonto,
+        totalStructMonto,
+        listPrice,
+        plans: computedPlans
+      };
+
+      // KPIs
+      document.getElementById('kpiListPrice').textContent = fmtMoneyClean(listPrice);
+      document.getElementById('kpiMarkupSub').textContent =
+        `Estructura: ${totalStructPct.toFixed(2)}% + Margen: ${netMarginPct.toFixed(1)}%`;
+
+      const cashPlan = computedPlans.find(x => x.id === 'cash');
+      document.getElementById('kpiCashPrice').textContent = fmtMoneyClean(cashPlan.finalPrice);
+      document.getElementById('kpiCashReal').textContent =
+        `Ganancia real: ${fmtMoneyClean(cashPlan.realProfit)} (${cashPlan.realProfitPct.toFixed(1)}%)`;
+
+      document.getElementById('kpiTotalCosts').textContent = fmtMoneyClean(totalStructMonto);
+      document.getElementById('kpiGastosFsl').textContent = `Gastos FSL: ${fmtMoneyClean(gastosFslMonto)}`;
+
+      document.getElementById('kpiCft').textContent = cftPct.toFixed(2) + '%';
+      document.getElementById('kpiMarginInfo').textContent = `Costo base: ${fmtMoneyClean(baseCost)}`;
+
+      renderPlansTable();
+      renderQuickCompare();
+    }
+
+    function renderPlansTable() {
+      const tbody = document.getElementById('plansTableBody');
+      tbody.innerHTML = '';
+
+      lastCalc.plans.forEach((p, idx) => {
+        if (p.odd && !state.showOdd) return;
+
+        const tr = document.createElement('tr');
+        if (p.isCash || p.isTransfer) tr.classList.add('row-highlight');
+        if (!p.checked) tr.classList.add('row-unchecked');
+
+        const rateText = p.rate === 0 ? '0% (Lista)' : (p.rate > 0 ? `+${p.rate}%` : `${p.rate}%`);
+        const quotaText = p.installments === 1
+          ? (p.isCash ? 'Desc. 5%' : '1 pago')
+          : `${p.installments} x ${fmtMoneyClean(p.installmentVal)}`;
+
+        const badgeClass = p.realProfit >= 0 ? 'badge-pos' : 'badge-neg';
+
+        tr.innerHTML = `
+          <td class="no-print">
+            <input type="checkbox" ${p.checked ? 'checked' : ''} onchange="togglePlanCheck(${idx})" style="width:16px; height:16px; accent-color:var(--accent); cursor:pointer;" />
+          </td>
+          <td><strong>${p.label}</strong></td>
+          <td class="num">${rateText}</td>
+          <td class="num">${quotaText}</td>
+          <td class="num"><strong>${fmtMoneyClean(p.finalPrice)}</strong></td>
+          <td class="num internal-col">${fmtMoneyClean(p.grossProfit)}</td>
+          <td class="num internal-col">${fmtMoneyClean(p.gastosFslMonto)}</td>
+          <td class="num internal-col"><span class="${badgeClass}">${fmtMoneyClean(p.realProfit)}</span></td>
+          <td class="num internal-col"><span class="${badgeClass}">${p.realProfitPct.toFixed(1)}%</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderQuickCompare() {
+      const grid = document.getElementById('quickCompareGrid');
+      const selected = lastCalc.plans.filter(p => p.checked);
+      if (!selected.length) {
+        grid.innerHTML = '<div style="font-size:0.8rem; color:var(--text-muted);">Tildá al menos un medio de pago en la tabla de abajo para compararlo acá.</div>';
+        return;
+      }
+
+      grid.innerHTML = selected.map(p => {
+        const featured = p.isCash || p.isTransfer ? 'featured' : '';
+        const mainVal = p.installments > 1
+          ? `${p.installments} x ${fmtMoneyClean(p.installmentVal)}`
+          : fmtMoneyClean(p.finalPrice);
+        const subVal = p.installments > 1
+          ? `Total fin.: ${fmtMoneyClean(p.finalPrice)}`
+          : (p.isCash ? 'Descuento 5% contado' : 'Precio de lista');
+
+        return `
+          <div class="qc-card ${featured}">
+            <div class="qc-title">${p.label}</div>
+            <div class="qc-main">${mainVal}</div>
+            <div class="qc-sub">${subVal}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // 5. CONTROLES DE PLANES Y CONFIGURACION
+    // =========================================================
+    function togglePlanCheck(idx) {
+      state.plans[idx].checked = !state.plans[idx].checked;
+      saveState();
+      recalc();
+    }
+
+    function toggleOddInstallments() {
+      state.showOdd = !state.showOdd;
+      document.getElementById('btnToggleOdd').textContent = state.showOdd
+        ? 'Ocultar cuotas impares (4,5,7,8,10,11)'
+        : 'Ver todas las cuotas (2 a 12)';
+      renderPlansTable();
+    }
+
+    function selectDefaultPlans() {
+      const defaults = ['cash', 'transfer', 'c3', 'c6', 'c12'];
+      state.plans.forEach(p => p.checked = defaults.includes(p.id));
+      saveState();
+      recalc();
+      showToast('Planes habituales tildados');
+    }
+
+    function setMargin(pct) {
+      document.getElementById('netMarginPct').value = pct;
+      recalc();
+    }
+
+    function resetSample() {
+      document.getElementById('prodName').value = 'Desmalezadora';
+      document.getElementById('prodModel').value = '52 cc Gamma';
+      document.getElementById('baseCost').value = 126000;
+      document.getElementById('netMarginPct').value = 0;
+      document.getElementById('prodDesc').value = 'Motor 2 tiempos - 52 cc\nNaftera / aceite 2T\nIncluye tanza y cuchilla\nUso doméstico';
+      recalc();
+    }
+
+    function clearProduct() {
+      document.getElementById('prodName').value = '';
+      document.getElementById('prodModel').value = '';
+      document.getElementById('baseCost').value = 0;
+      document.getElementById('prodDesc').value = '';
+      recalc();
+    }
+
+    function renderConfigUI() {
+      const costGrid = document.getElementById('costInputsGrid');
+      costGrid.innerHTML = state.costs.map((c, i) => `
+        <div class="field">
+          <label>${c.label} (%)</label>
+          <input type="number" step="0.01" value="${c.pct}" oninput="updateCostPct(${i}, this.value)" />
+        </div>
+      `).join('');
+
+      const rateGrid = document.getElementById('planRatesGrid');
+      rateGrid.innerHTML = state.plans.map((p, i) => `
+        <div class="field">
+          <label>${p.label} (%)</label>
+          <input type="number" step="0.5" value="${p.rate}" oninput="updatePlanRate(${i}, this.value)" />
+        </div>
+      `).join('');
+
+      updateConfigSummary();
+    }
+
+    function updateCostPct(idx, val) {
+      state.costs[idx].pct = parseFloat(val) || 0;
+      saveState();
+      updateConfigSummary();
+      recalc();
+    }
+
+    function updatePlanRate(idx, val) {
+      state.plans[idx].rate = parseFloat(val) || 0;
+      saveState();
+      recalc();
+    }
+
+    function updateConfigSummary() {
+      let tot = 0, gf = 0, iv = 0, inf = 0;
+      state.costs.forEach(c => {
+        tot += c.pct;
+        if (c.inGastosFsl) gf += c.pct;
+        if (c.inInteresVb) iv += c.pct;
+        if (c.inInflacion) inf += c.pct;
+      });
+      document.getElementById('cfgTotalStruct').textContent = tot.toFixed(2) + '%';
+      document.getElementById('cfgGastosFsl').textContent = gf.toFixed(2) + '%';
+      document.getElementById('cfgInteresVb').textContent = iv.toFixed(2) + '%';
+      document.getElementById('cfgCft').textContent = (gf + iv + inf).toFixed(2) + '%';
+    }
+
+    function resetConfigDefaults() {
+      state.costs = structuredClone(DEFAULT_COSTS);
+      state.plans = structuredClone(DEFAULT_PLANS);
+      saveState();
+      renderConfigUI();
+      recalc();
+      showToast('Valores originales restaurados');
+    }
+
+    // =========================================================
+    // 6. WHATSAPP Y PLACA PNG PARA ESTADOS
+    // =========================================================
+    function openWhatsAppModal() {
+      const selected = lastCalc.plans.filter(p => p.checked);
+      const title = [lastCalc.prodName, lastCalc.prodModel].filter(Boolean).join(' · ');
+      const descLines = lastCalc.prodDesc
+        ? lastCalc.prodDesc.split('\n').filter(Boolean).map(l => `• ${l.trim()}`).join('\n')
+        : '';
+
+      const plansLines = selected.map(p => {
+        if (p.installments === 1) {
+          return `✅ *${p.label}:* ${fmtMoneyClean(p.finalPrice)}`;
+        }
+        return `💳 *${p.label}:* ${p.installments} cuotas de *${fmtMoneyClean(p.installmentVal)}*`;
+      }).join('\n');
+
+      const msg =
+`*FSL ELECTRO HOGAR* ⚡🏠
+*${title.toUpperCase()}*
+${descLines ? '\n' + descLines + '\n' : ''}
+*OPCIONES DE PAGO:*
+${plansLines}
+
+_Precios sujetos a modificación sin previo aviso. Consultá stock y envíos._`;
+
+      document.getElementById('waPreview').value = msg;
+      document.getElementById('waModal').classList.add('open');
+    }
+
+    function copyWaText() {
+      const txt = document.getElementById('waPreview').value;
+      navigator.clipboard.writeText(txt).then(() => showToast('Presupuesto copiado'));
+    }
+
+    function sendWaDirect() {
+      const txt = encodeURIComponent(document.getElementById('waPreview').value);
+      window.open(`https://wa.me/?text=${txt}`, '_blank');
+    }
+
+    function openPosterModal() {
+      document.getElementById('posterModal').classList.add('open');
+      drawPoster();
+    }
+
+    function drawPoster() {
+      const canvas = document.getElementById('posterCanvas');
+      const format = document.getElementById('posterFormat').value;
+      const badge = document.getElementById('posterBadge').value.trim() || 'OFERTA FSL';
+
+      const W = 1080;
+      const H = format === 'story' ? 1920 : 1350;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // Fondo degradado oscuro elegante
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#090d16');
+      bg.addColorStop(0.5, '#111827');
+      bg.addColorStop(1, '#090d16');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Marco dorado
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 10;
+      roundRect(ctx, 42, 42, W - 84, H - 84, 44, false, true);
+
+      // Banner superior
+      ctx.fillStyle = '#f59e0b';
+      roundRect(ctx, 190, 90, W - 380, 68, 34, true, false);
+      ctx.fillStyle = '#090d16';
+      ctx.font = '800 32px Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(badge.toUpperCase(), W / 2, 135);
+
+      // Marca FSL
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 58px Arial Black, sans-serif';
+      ctx.fillText('FSL ELECTRO HOGAR', W / 2, 235);
+
+      // Producto y Modelo
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '800 64px Arial, sans-serif';
+      ctx.fillText(lastCalc.prodName.toUpperCase(), W / 2, format === 'story' ? 360 : 335);
+
+      if (lastCalc.prodModel) {
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '700 44px Arial, sans-serif';
+        ctx.fillText(lastCalc.prodModel, W / 2, format === 'story' ? 425 : 395);
+      }
+
+      // Características
+      const descLines = lastCalc.prodDesc.split('\n').filter(Boolean).slice(0, 4);
+      let yCursor = format === 'story' ? 515 : 465;
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '500 34px Arial, sans-serif';
+      descLines.forEach(line => {
+        ctx.fillText('• ' + line.trim(), W / 2, yCursor);
+        yCursor += 48;
+      });
+
+      // Tarjeta Contado / Transferencia
+      yCursor += 30;
+      const cash = lastCalc.plans.find(p => p.id === 'cash');
+      const transf = lastCalc.plans.find(p => p.id === 'transfer');
+
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 4;
+      roundRect(ctx, 95, yCursor, W - 190, 215, 28, true, true);
+
+      ctx.fillStyle = '#10b981';
+      ctx.font = '800 32px Arial, sans-serif';
+      ctx.fillText('EFECTIVO 1 PAGO (5% OFF)', W / 2, yCursor + 58);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 84px Arial Black, sans-serif';
+      ctx.fillText(fmtMoneyClean(cash.finalPrice), W / 2, yCursor + 145);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '700 30px Arial, sans-serif';
+      ctx.fillText(`Transferencia: ${fmtMoneyClean(transf.finalPrice)}`, W / 2, yCursor + 192);
+
+      // Cuotas seleccionadas
+      yCursor += 255;
+      const installmentPlans = lastCalc.plans.filter(p => p.checked && p.installments > 1).slice(0, format === 'story' ? 5 : 3);
+
+      installmentPlans.forEach(p => {
+        ctx.fillStyle = '#1e293b';
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 3;
+        roundRect(ctx, 95, yCursor, W - 190, 112, 22, true, true);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#f59e0b';
+        ctx.font = '800 36px Arial, sans-serif';
+        ctx.fillText(p.label.toUpperCase(), 135, yCursor + 68);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 44px Arial Black, sans-serif';
+        ctx.fillText(`${p.installments} x ${fmtMoneyClean(p.installmentVal)}`, W - 135, yCursor + 70);
+
+        yCursor += 132;
+      });
+
+      // Pie de placa
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 28px Arial, sans-serif';
+      ctx.fillText('Consultanos por WhatsApp · Envíos y entregas', W / 2, H - 95);
+    }
+
+    function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    function downloadPosterPng() {
+      const canvas = document.getElementById('posterCanvas');
+      const link = document.createElement('a');
+      const slug = (lastCalc.prodName || 'producto').toLowerCase().replace(/\s+/g, '-');
+      link.download = `FSL-placa-${slug}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Placa PNG descargada');
+    }
+
+    function downloadLogoPng() {
+      const svgEl = document.getElementById('brandLogoSvg');
+      const svgData = new XMLSerializer().serializeToString(svgEl);
+      const img = new Image();
+      img.onload = function() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, 512, 512);
+        const a = document.createElement('a');
+        a.download = 'FSL-Electro-Hogar-Logo.png';
+        a.href = c.toDataURL('image/png');
+        a.click();
+        showToast('Logo PNG descargado');
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgData);
+    }
+
+    // =========================================================
+    // 7. CATALOGO LOCAL + RESPALDO JSON
+    // =========================================================
+    function saveToCatalog() {
+      const item = {
+        id: Date.now(),
+        prodName: lastCalc.prodName,
+        prodModel: lastCalc.prodModel,
+        baseCost: lastCalc.baseCost,
+        netMarginPct: lastCalc.netMarginPct,
+        prodDesc: lastCalc.prodDesc,
+        listPrice: lastCalc.listPrice,
+        updatedAt: new Date().toLocaleDateString('es-AR')
+      };
+      state.catalog.unshift(item);
+      saveState();
+      renderCatalog();
+      showToast('Producto guardado en catálogo');
+    }
+
+    function renderCatalog() {
+      document.getElementById('catCount').textContent = state.catalog.length;
+      const q = (document.getElementById('catalogSearch')?.value || '').toLowerCase();
+      const filtered = state.catalog.filter(it =>
+        `${it.prodName} ${it.prodModel}`.toLowerCase().includes(q)
+      );
+
+      const container = document.getElementById('catalogList');
+      if (!filtered.length) {
+        container.innerHTML = '<div style="font-size:0.84rem; color:var(--text-muted); padding:10px 0;">Todavía no hay productos guardados. Usá "Guardar en Catálogo" desde la calculadora.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(it => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px; background:var(--surface-2); border:1px solid var(--border); border-radius:11px; margin-bottom:8px; flex-wrap:wrap;">
+          <div>
+            <div style="font-weight:800; font-size:0.92rem;">${it.prodName} <span style="color:var(--accent);">${it.prodModel}</span></div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Costo: ${fmtMoneyClean(it.baseCost)} · Lista: ${fmtMoneyClean(it.listPrice)} · ${it.updatedAt}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-accent btn-sm" onclick="loadFromCatalog(${it.id})">Cargar</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteFromCatalog(${it.id})">Borrar</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadFromCatalog(id) {
+      const it = state.catalog.find(x => x.id === id);
+      if (!it) return;
+      document.getElementById('prodName').value = it.prodName;
+      document.getElementById('prodModel').value = it.prodModel;
+      document.getElementById('baseCost').value = it.baseCost;
+      document.getElementById('netMarginPct').value = it.netMarginPct || 0;
+      document.getElementById('prodDesc').value = it.prodDesc || '';
+      switchTab('calc');
+      recalc();
+      showToast('Producto cargado');
+    }
+
+    function deleteFromCatalog(id) {
+      state.catalog = state.catalog.filter(x => x.id !== id);
+      saveState();
+      renderCatalog();
+    }
+
+    function bulkAdjustPrices() {
+      const pctStr = prompt('Ingresá el porcentaje de aumento sobre los costos base del catálogo (ej: 10 para +10%):', '10');
+      const pct = parseFloat(pctStr);
+      if (isNaN(pct) || pct === 0) return;
+      state.catalog.forEach(it => {
+        it.baseCost = Math.round(it.baseCost * (1 + pct / 100));
+        it.updatedAt = new Date().toLocaleDateString('es-AR');
+      });
+      saveState();
+      renderCatalog();
+      showToast(`Costos actualizados un ${pct}%`);
+    }
+
+    function exportCatalogJson() {
+      const blob = new Blob([JSON.stringify(state.catalog, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.download = `FSL-Catalogo-${new Date().toISOString().slice(0, 10)}.json`;
+      a.href = URL.createObjectURL(blob);
+      a.click();
+    }
+
+    function importCatalogJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data)) {
+            state.catalog = data;
+            saveState();
+            renderCatalog();
+            showToast('Catálogo importado');
+          }
+        } catch {
+          showToast('Archivo JSON inválido');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================
+    // 8. NAVEGACION, TEMAS Y PERSISTENCIA
+    // =========================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+    }
+
+    function setClientMode(isClient) {
+      state.clientView = isClient;
+      document.body.classList.toggle('client-view', isClient);
+      document.getElementById('btnViewInternal').classList.toggle('active', !isClient);
+      document.getElementById('btnViewClient').classList.toggle('active', isClient);
+    }
+
+    function setTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('fsl_theme_v11', theme);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function saveState() {
+      localStorage.setItem('fsl_costs_v11', JSON.stringify(state.costs));
+      localStorage.setItem('fsl_plans_v11', JSON.stringify(state.plans));
+      localStorage.setItem('fsl_catalog_v11', JSON.stringify(state.catalog));
+    }
+
+    // INIT
+    document.getElementById('themeSelect').value = state.theme;
+    setTheme(state.theme);
+    renderConfigUI();
+    renderCatalog();
+    recalc();
+  </script>
+</body>
+</html>
